@@ -1,0 +1,52 @@
+[project]
+name = "briefcase-external-app-test"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+
+[dependency-groups]
+dev = [
+    "briefcase>=0.4.1",
+    "pyinstaller>=6.19.0",
+]
+
+[tool.briefcase]
+project_name = "ExternalApp"
+bundle = "com.example"
+url = "https://example.com/briefcase-external-app"
+license.file = "LICENSE"
+author = "Abdo"
+author_email = "example@gmail.com"
+
+[tool.briefcase.app.myapp]
+formal_name = "Main"
+description = "My first application"
+long_description = """More details about the app should go here."""
+
+[tool.briefcase.app.myapp.macOS]
+universal_build = true
+external_package_path = "dist/Main.app"
+
+[tool.briefcase.app.myapp.linux]
+system_runtime_requires = [
+    # Add any system packages needed at runtime here
+]
+external_package_path = "dist/anki"
+
+
+[tool.briefcase.app.myapp.linux.flatpak]
+supported = false
+
+[tool.briefcase.app.myapp.windows]
+external_package_path = "dist/main"
+
+[tool.briefcase.app.myapp.iOS]
+supported = false
+
+[tool.briefcase.app.myapp.android]
+supported = false
+
+[tool.briefcase.app.myapp.web]
+supported = false
